@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Predictor | Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">📊</span>
+                <span class="logo-text">EduPredict</span>
+            </div>
+            <nav class="nav-menu">
+
+                <a href="#" class="nav-item" id="btn-predict">
+                    <span class="icon">🔍</span> Predict Performance
+                </a>
+            </nav>
+          
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 id="page-title">Predict Student Performance</h1>
+            </header>
+
+
+            <section class="content-view" id="predictor-view">
+                <div class="glass-container">
+                    <!-- Progress Indicator -->
+                    <div class="progress-container">
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar" id="form-progress" style="width: 0%;"></div>
+                        </div>
+                        <div class="progress-stats">
+                            <span id="progress-text">Form Completion: 0%</span>
+                            <span id="fields-remaining">18 fields remaining</span>
+                        </div>
+                    </div>
+
+                    <form id="prediction-form" class="prediction-form">
+                        <div class="form-grid">
+                            <!-- Academic & Demographic Details -->
+                            <div class="form-section">
+                                <h3><span class="icon">🎓</span> Academic & Demographics</h3>
+                                <div class="input-row">
+                                    <div class="input-group">
+                                        <label for="age">Age</label>
+                                        <input type="number" id="age" min="15" max="60" placeholder="21" required>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="gender">Gender</label>
+                                        <select id="gender" required>
+                                            <option value="" disabled selected>Select Gender</option>
+                                            <option value="Male">Male</option>
+                                            <option value="Female">Female</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <label for="semester">Current Semester</label>
+                                    <select id="semester" required>
+                                        <option value="" disabled selected>Select Semester</option>
+                                        <option value="1">1st Semester</option>
+                                        <option value="2">2nd Semester</option>
+                                        <option value="3">3rd Semester</option>
+                                        <option value="4">4th Semester</option>
+                                        <option value="5">5th Semester</option>
+                                        <option value="6">6th Semester</option>
+                                        <option value="7">7th Semester</option>
+                                        <option value="8">8th Semester</option>
+                                        <option value="9">9th Semester</option>
+                                        <option value="10">Final Year</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="cgpa">Pre-Semester CGPA</label>
+                                    <input type="number" id="cgpa" step="0.01" min="0" max="10" placeholder="e.g. 8.5"
+                                        required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="attendance">Attendance Percentage</label>
+                                    <select id="attendance" required>
+                                        <option value="" disabled selected>Select Attendance</option>
+                                        <option value="95">95%+</option>
+                                        <option value="90">86-95%</option>
+                                        <option value="80">76-85%</option>
+                                        <option value="70">66-75%</option>
+                                        <option value="60">51-65%</option>
+                                        <option value="25">0-50%</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="internal-marks">Internal Marks Range</label>
+                                    <select id="internal-marks" required>
+                                        <option value="" disabled selected>Select Marks Range</option>
+                                        <option value="28">25-30</option>
+                                        <option value="20">16-25</option>
+                                        <option value="10">6-15</option>
+                                        <option value="3">0-5</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="doubt-method">Doubt Asking Frequency</label>
+                                    <select id="doubt-method" required>
+                                        <option value="" disabled selected>Select Frequency</option>
+                                        <option value="Very frequently">Very frequently</option>
+                                        <option value="Frequently">Frequently</option>
+                                        <option value="Sometimes">Sometimes</option>
+                                        <option value="Never">Never</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="teacher-help">Help from Teachers/Classmates</label>
+                                    <select id="teacher-help" required>
+                                        <option value="Yes">Yes</option>
+                                        <option value="No">No</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Study Habits & Academic Engagement -->
+                            <div class="form-section">
+                                <h3><span class="icon">🧠</span> Study & Engagement</h3>
+                                <div class="input-group">
+                                    <label for="study-hours">Study Hours per Day</label>
+                                    <select id="study-hours" required>
+                                        <option value="" disabled selected>Select Hours</option>
+                                        <option value="4">More than 3 hours</option>
+                                        <option value="3">2-3 hour</option>
+                                        <option value="1.5">1 hour</option>
+                                        <option value="0.5">Less than one hour</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="assignments">Assignment Completion</label>
+                                    <select id="assignments" required>
+                                        <option value="" disabled selected>Select Extent</option>
+                                        <option value="1">All</option>
+                                        <option value="0.8">Most</option>
+                                        <option value="0.4">Very few</option>
+                                        <option value="0">None</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="participation">Lab/Seminar Participation</label>
+                                    <select id="participation" required>
+                                        <option value="" disabled selected>Select Participation</option>
+                                        <option value="1">Always</option>
+                                        <option value="0.8">Often</option>
+                                        <option value="0.6">Sometimes</option>
+                                        <option value="0.2">Never</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="extracurricular">Extracurricular Participation</label>
+                                    <select id="extracurricular" required>
+                                        <option value="" disabled selected>Select Frequency</option>
+                                        <option value="Always">Always</option>
+                                        <option value="Often">Often</option>
+                                        <option value="Sometimes">Sometimes</option>
+                                        <option value="Rarely">Rarely</option>
+                                        <option value="Never">Never</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="confidence">Exam Confidence Level (1-5)</label>
+                                    <input type="range" id="confidence" min="1" max="5" value="3">
+                                    <div class="range-labels">
+                                        <span>Low</span>
+                                        <span id="confidence-val">3</span>
+                                        <span>High</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Lifestyle & Stress Factors -->
+                            <div class="form-section">
+                                <h3><span class="icon">🎡</span> Lifestyle & Well-being</h3>
+                                <div class="input-group">
+                                    <label for="motivation">Motivation Level (1-5)</label>
+                                    <input type="range" id="motivation" min="1" max="5" value="3">
+                                    <div class="range-labels">
+                                        <span>Low</span>
+                                        <span id="motivation-val">3</span>
+                                        <span>High</span>
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <label for="stress">Academic Stress (1-5)</label>
+                                    <input type="range" id="stress" min="1" max="5" value="3">
+                                    <div class="range-labels">
+                                        <span>None</span>
+                                        <span id="stress-val">3</span>
+                                        <span>High</span>
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <label for="sleep">Sleep Hours per Day</label>
+                                    <select id="sleep" required>
+                                        <option value="" disabled selected>Select Hours</option>
+                                        <option value="8">More than 7 hours</option>
+                                        <option value="6.5">6-7 hours</option>
+                                        <option value="5.5">5-6 hours</option>
+                                        <option value="4">Less than 5 hours</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="mobile-usage">Social Media/Mobile Time</label>
+                                    <select id="mobile-usage" required>
+                                        <option value="" disabled selected>Select Time</option>
+                                        <option value="0.2">Less than 1 hours</option>
+                                        <option value="0.5">1-2 hours</option>
+                                        <option value="0.8">2-3 hours</option>
+                                        <option value="1.2">More than 3 hours</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="travel-time">Daily Travel Time</label>
+                                    <select id="travel-time" required>
+                                        <option value="" disabled selected>Select Duration</option>
+                                        <option value="0.2">less than 15 minutes</option>
+                                        <option value="0.5">15-30 minutes</option>
+                                        <option value="0.8">30-60 minutes</option>
+                                        <option value="1.2">more than 1 hour</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary" id="predict-btn">
+                            Detect Performance Level
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Result Section -->
+                <div class="result-container hidden" id="result-parent">
+                    <div class="glass-container result-card">
+                        <div class="result-header">
+                            <h2>Performance Detected</h2>
+                            <p class="subtitle">Based on historical data analysis</p>
+                        </div>
+                        <div class="gauge-wrapper">
+                            <div class="gauge">
+                                <div class="gauge-body">
+                                    <div class="gauge-fill" id="gauge-fill"></div>
+                                    <div class="gauge-cover" id="gauge-text">---</div>
+                                </div>
+                            </div>
+                            <span class="performance-label" id="performance-label">Calculating...</span>
+                        </div>
+                        <div class="insights-grid">
+                            <div class="insight-item">
+                                <span class="insight-icon">✅</span>
+                                <div class="insight-content">
+                                    <h4>Top Strength</h4>
+                                    <p id="top-strength">Consistency in attendance</p>
+                                </div>
+                            </div>
+                            <div class="insight-item">
+                                <span class="insight-icon">⚠️</span>
+                                <div class="insight-content">
+                                    <h4>Area to Improve</h4>
+                                    <p id="top-weakness">Study-Sleep Balance</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-secondary" id="reset-btn">Analyze New Student</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
